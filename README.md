@@ -3,11 +3,10 @@
 > 面向老年人的 AI 健康助手小程序，提供语音交互、医疗报告解读、康养课程和运动指导。
 
 ---
-<div style="display:flex; gap:12px; align-items:center;">
-  <img src="https://github.com/user-attachments/assets/961bf3e8-a8d4-4cab-903e-c393be3ac425" style="width:48%;">
-  <img src="https://github.com/user-attachments/assets/266926af-316c-4816-8c40-5922b83ca698" style="width:48%;">
+<div style="display:flex; justify-content:center; gap:40px; align-items:center; padding:30px 0;">
+  <img src="https://github.com/user-attachments/assets/961bf3e8-a8d4-4cab-903e-c393be3ac425" style="width:360px; object-fit:contain;">
+  <img src="https://github.com/user-attachments/assets/266926af-316c-4816-8c40-5922b83ca698" style="width:360px; object-fit:contain;">
 </div>
-
 ## 1. 项目简介
 
 **银龄慧康**是一款专为老年用户及其家属设计的微信小程序，核心功能包括：
