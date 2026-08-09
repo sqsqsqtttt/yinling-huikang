@@ -3,9 +3,10 @@
 > 面向老年人的 AI 健康助手小程序，提供语音交互、医疗报告解读、康养课程和运动指导。
 
 ---
-<img width="1220" height="2712" alt="8c6389df0e8366ff77ff5e5a36842a28" src="https://github.com/user-attachments/assets/961bf3e8-a8d4-4cab-903e-c393be3ac425" />
-<img width="1220" height="2712" alt="03af3bea3ab32dff04744c20fd54f239" src="https://github.com/user-attachments/assets/266926af-316c-4816-8c40-5922b83ca698" />
-
+<div style="display:flex; gap:12px; align-items:center;">
+  <img src="https://github.com/user-attachments/assets/961bf3e8-a8d4-4cab-903e-c393be3ac425" style="width:48%;">
+  <img src="https://github.com/user-attachments/assets/266926af-316c-4816-8c40-5922b83ca698" style="width:48%;">
+</div>
 
 ## 1. 项目简介
 
