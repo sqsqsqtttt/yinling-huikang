@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="header">
+    <text class="header__title">完善资料</text>
+  </view>
+
+  <view class="content">
+    <view class="avatar-section">
+      <view class="avatar-wrapper">
+        <image
+          wx:if="{{avatar}}"
+          class="avatar-img"
+          src="{{avatar}}"
+          mode="aspectFill"
+        />
+        <text wx:else class="avatar-placeholder">+</text>
+        <button
+          class="avatar-btn-float"
+          open-type="chooseAvatar"
+          bindchooseavatar="onChooseAvatar"
+        ></button>
+      </view>
+      <text class="avatar-tips">点击{{avatar ? '更换' : '设置'}}头像</text>
+    </view>
+
+    <view class="form-section">
+      <view class="form-item">
+        <text class="form-item__label">昵称</text>
+        <input 
+          class="form-item__input" 
+          placeholder="请输入您的昵称" 
+          value="{{nickname}}" 
+          bindinput="onNicknameInput"
+        />
+      </view>
+    </view>
+
+    <view class="btn-section">
+      <button class="submit-btn" bindtap="onSave">保存</button>
+      <text class="skip-btn" bindtap="onSkip">跳过，稍后设置</text>
+    </view>
+  </view>
+</view>

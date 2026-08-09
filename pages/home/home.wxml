@@ -1,0 +1,46 @@
+<view class="page home-page">
+  <page-header title="银铃慧康" background="#F5F6F8">
+    <image slot="left" class="header-avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+    <view slot="right" class="header-settings" bindtap="onSettingsTap">
+      <image class="header-settings__icon" src="/assets/icons/settings.png" mode="aspectFit"></image>
+    </view>
+  </page-header>
+
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="container">
+      <view class="weather-badge pill-badge">
+        <image class="weather-badge__icon" src="/assets/icons/sun.png" mode="aspectFit"></image>
+        <text class="weather-badge__text">{{weather.text}}</text>
+      </view>
+
+      <view class="greeting-block">
+        <text class="greeting-block__main">{{greeting}}</text>
+        <text class="greeting-block__name">{{userInfo.name}}</text>
+        <text class="greeting-block__sub">今天天气不错，记得按时吃药。</text>
+      </view>
+
+      <view class="feature-grid">
+        <view
+          class="feature-card card"
+          wx:for="{{features}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onFeatureTap"
+        >
+          <image class="feature-card__icon" src="{{item.icon}}" mode="aspectFit"></image>
+          <text class="feature-card__name">{{item.name}}</text>
+        </view>
+      </view>
+
+      <view class="guidance-section">
+        <view class="guidance-card">
+          <text class="guidance-card__title">今日健康指引</text>
+          <text class="guidance-card__desc">{{healthTip}}</text>
+        </view>
+        <view class="voice-fab" bindtap="onVoiceFabTap">
+          <image class="voice-fab__icon" src="/assets/icons/mic.png" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

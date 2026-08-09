@@ -1,0 +1,20 @@
+# 依赖
+node_modules/
+
+# 环境变量与密钥（.env 文件可能包含真实密钥，切勿提交）
+.env
+.env.*
+!.env.example
+
+# 日志
+*.log
+
+# 微信开发者工具私有配置（含本机个性化设置，不应提交）
+project.private.config.json
+
+# 打包产物（可能包含 .env / node_modules）
+*.zip
+
+# 系统文件
+.DS_Store
+Thumbs.db

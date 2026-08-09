@@ -1,0 +1,45 @@
+<view class="page player-page">
+  <view class="player-top" style="padding-top: {{statusBarHeight}}px;">
+    <view class="player-top__back" bindtap="onBackTap">
+      <image class="player-top__back-icon" src="/assets/icons/back.png" mode="aspectFit"></image>
+      <text class="player-top__back-text">返回</text>
+    </view>
+    <text class="player-top__title">{{title}}</text>
+    <view class="player-top__placeholder"></view>
+  </view>
+
+  <!-- 有视频：播放 -->
+  <view class="player-area" wx:if="{{hasVideo}}">
+    <video
+      class="player-area__video"
+      src="{{videoUrl}}"
+      poster="{{coverUrl}}"
+      controls
+      show-center-play-btn
+      show-play-btn="{{true}}"
+      enable-progress-gesture
+      object-fit="contain"
+      autoplay="{{false}}"
+      binderror="onVideoError"
+    ></video>
+  </view>
+
+  <!-- 无视频：占位提示 -->
+  <view class="player-area player-area--empty" wx:else>
+    <image class="player-area__cover" src="{{coverUrl}}" mode="aspectFill"></image>
+    <view class="player-area__mask">
+      <image class="player-area__empty-icon" src="/assets/icons/play-teal.png" mode="aspectFit"></image>
+      <text class="player-area__empty-text">视频即将上线，敬请期待</text>
+    </view>
+  </view>
+
+  <view class="player-info">
+    <view class="player-info__meta">
+      <view class="player-info__meta-item">
+        <image class="player-info__meta-icon" src="/assets/icons/clock.png" mode="aspectFit"></image>
+        <text class="player-info__meta-text">{{duration}} 分钟</text>
+      </view>
+    </view>
+    <text class="player-info__desc">{{description}}</text>
+  </view>
+</view>

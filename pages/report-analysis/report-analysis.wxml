@@ -1,0 +1,61 @@
+<view class="page report-page">
+  <view class="report-header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="report-header__inner">
+      <view class="header-back-btn" bindtap="onBackTap">
+        <image class="header-back-btn__icon" src="/assets/icons/back.png" mode="aspectFit"></image>
+      </view>
+      <view class="header-brand">
+        <view class="header-brand__icon-wrap">
+          <image class="header-brand__icon" src="/assets/icons/profile-teal.png" mode="aspectFit"></image>
+        </view>
+        <text class="header-brand__text">报告分析</text>
+      </view>
+      <view class="header-settings" bindtap="onSettingsTap">
+        <image class="header-settings__icon" src="/assets/icons/settings.png" mode="aspectFit"></image>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="container">
+      <text class="page-title">报告分析</text>
+      <text class="page-desc">拍照或上传您的体检报告，AI助手将为您详细解读。</text>
+
+      <view class="upload-card {{analyzing ? 'upload-card--disabled' : ''}}" bindtap="onUploadTap">
+        <view class="upload-card__icon-wrap">
+          <image class="upload-card__icon" src="/assets/icons/scan.png" mode="aspectFit"></image>
+        </view>
+        <text class="upload-card__title">{{analyzing ? '正在分析中...' : '点击拍照或上传报告'}}</text>
+        <text class="upload-card__hint">图片仅用于 AI 分析，不会保存在服务器或本地代码中。</text>
+      </view>
+
+      <view class="result-card" wx:if="{{showResult}}">
+        <view class="result-card__header">
+          <text class="result-card__title">{{analysisTitle}}</text>
+          <text class="result-card__close" bindtap="onCloseResult">收起</text>
+        </view>
+        <text class="result-card__content" user-select>{{analysisResult}}</text>
+      </view>
+
+      <view class="history-section">
+        <text class="history-section__title">历史分析记录</text>
+        <view
+          class="history-item"
+          wx:for="{{historyList}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onRecordTap"
+        >
+          <view class="history-item__icon-wrap">
+            <image class="history-item__icon" src="{{item.icon}}" mode="aspectFit"></image>
+          </view>
+          <view class="history-item__info">
+            <text class="history-item__title">{{item.title}}</text>
+            <text class="history-item__date">{{item.date}}</text>
+          </view>
+          <image class="history-item__arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

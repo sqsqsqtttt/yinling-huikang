@@ -1,0 +1,77 @@
+<view class="page login-page">
+  <view class="login-bg">
+    <view class="bg-decoration">
+      <view class="decoration-circle decoration-circle--1"></view>
+      <view class="decoration-circle decoration-circle--2"></view>
+      <view class="decoration-circle decoration-circle--3"></view>
+    </view>
+  </view>
+  
+  <view class="login-content">
+    <view class="logo-section">
+      <view class="logo-icon">
+        <text class="logo-icon__text">康</text>
+      </view>
+      <text class="app-name">银铃慧康</text>
+      <text class="app-slogan">健康生活，智慧相伴</text>
+    </view>
+
+    <view class="login-card" wx:if="{{!isNewUser}}">
+      <view class="wechat-btn" bindtap="onWechatLogin">
+        <text class="wechat-btn__text">{{isLoading ? '登录中...' : '微信一键登录'}}</text>
+      </view>
+    </view>
+
+    <view class="register-card" wx:else>
+      <view class="register-header">
+        <text class="register-header__title">完善资料</text>
+      </view>
+      
+      <view class="avatar-input">
+        <text class="input-label">头像</text>
+        <view class="avatar-wrapper">
+          <button 
+            wx:if="{{!avatar}}"
+            class="avatar-btn" 
+            open-type="chooseAvatar" 
+            bindchooseavatar="onChooseAvatar"
+          >
+            <text class="avatar-btn__icon">+</text>
+          </button>
+          <image 
+            wx:else
+            class="avatar-img" 
+            src="{{avatar}}" 
+            mode="aspectFill"
+          />
+        </view>
+      </view>
+
+      <view class="nickname-input">
+        <text class="input-label">昵称</text>
+        <input 
+          class="nickname-input__field" 
+          type="nickname"
+          placeholder="请输入昵称" 
+          value="{{nickname}}" 
+          bindinput="onNicknameInput"
+        />
+      </view>
+
+      <button 
+        class="submit-btn" 
+        bindtap="onRegister"
+        disabled="{{!nickname || isLoading}}"
+      >
+        <text class="submit-btn__text">{{isLoading ? '注册中...' : '完成注册'}}</text>
+      </button>
+    </view>
+
+    <view class="login-tips">
+      <text class="login-tips__text">登录即表示同意</text>
+      <text class="login-tips__link" bindtap="onPrivacyTap">用户协议</text>
+      <text class="login-tips__text">和</text>
+      <text class="login-tips__link" bindtap="onPrivacyTap">隐私政策</text>
+    </view>
+  </view>
+</view>

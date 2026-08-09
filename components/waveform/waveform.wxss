@@ -1,0 +1,66 @@
+.waveform {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  height: 160rpx;
+  padding: 0 40rpx;
+}
+
+.waveform__bar {
+  width: 12rpx;
+  border-radius: 6rpx;
+  background: #98E1D6;
+  height: 40rpx;
+  transition: height 0.2s ease;
+}
+
+.waveform__bar--1,
+.waveform__bar--9 {
+  height: 48rpx;
+  background: #B8E8DF;
+}
+
+.waveform__bar--2,
+.waveform__bar--8 {
+  height: 72rpx;
+  background: #7DD4C8;
+}
+
+.waveform__bar--3,
+.waveform__bar--7 {
+  height: 100rpx;
+  background: #4DB6AC;
+}
+
+.waveform__bar--4,
+.waveform__bar--6 {
+  height: 120rpx;
+  background: #2A9D8F;
+}
+
+.waveform__bar--5 {
+  height: 140rpx;
+  background: #00796B;
+}
+
+.waveform--active .waveform__bar--1 { animation: wave 0.8s ease-in-out infinite 0s; }
+.waveform--active .waveform__bar--2 { animation: wave 0.8s ease-in-out infinite 0.1s; }
+.waveform--active .waveform__bar--3 { animation: wave 0.8s ease-in-out infinite 0.2s; }
+.waveform--active .waveform__bar--4 { animation: wave 0.8s ease-in-out infinite 0.3s; }
+.waveform--active .waveform__bar--5 { animation: wave 0.8s ease-in-out infinite 0.4s; }
+.waveform--active .waveform__bar--6 { animation: wave 0.8s ease-in-out infinite 0.3s; }
+.waveform--active .waveform__bar--7 { animation: wave 0.8s ease-in-out infinite 0.2s; }
+.waveform--active .waveform__bar--8 { animation: wave 0.8s ease-in-out infinite 0.1s; }
+.waveform--active .waveform__bar--9 { animation: wave 0.8s ease-in-out infinite 0s; }
+
+@keyframes wave {
+  0%, 100% {
+    transform: scaleY(0.5);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scaleY(1.2);
+    opacity: 1;
+  }
+}

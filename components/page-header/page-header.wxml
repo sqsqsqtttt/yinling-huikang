@@ -1,0 +1,16 @@
+<view class="page-header" style="background: {{background}}; padding-top: {{statusBarHeight}}px;">
+  <view class="page-header__inner">
+    <view class="page-header__left">
+      <slot name="left"></slot>
+    </view>
+    <view class="page-header__center" wx:if="{{showTitle && title}}">
+      <text class="page-header__title">{{title}}</text>
+    </view>
+    <view class="page-header__center" wx:else>
+      <slot name="center"></slot>
+    </view>
+    <view class="page-header__right">
+      <slot name="right"></slot>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,57 @@
+/**app.wxss**/
+page {
+  --color-primary: #00796B;
+  --color-primary-dark: #005B4F;
+  --color-teal: #4DB6AC;
+  --color-orange: #FFA726;
+  --color-lavender: #E8EAF6;
+  --color-guidance-bg: #F1F8F6;
+  --color-page-bg: #F5F6F8;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #888888;
+  --radius-card: 24rpx;
+  --shadow-card: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+
+  height: 100vh;
+  background-color: var(--color-page-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+.page {
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-page-bg);
+  box-sizing: border-box;
+}
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.container {
+  padding: 0 32rpx 32rpx;
+  box-sizing: border-box;
+}

@@ -1,0 +1,78 @@
+<view class="page voice-page">
+  <view class="voice-page__bg"></view>
+
+  <view class="voice-top" style="padding-top: {{statusBarHeight}}px;">
+    <view class="voice-top__left">
+      <view class="circle-btn" bindtap="onBackTap">
+        <image class="circle-btn__icon" src="/assets/icons/back.png" mode="aspectFit"></image>
+      </view>
+      <view class="circle-btn" bindtap="onCloseTap">
+        <image class="circle-btn__icon circle-btn__icon--close" src="/assets/icons/close.png" mode="aspectFit"></image>
+      </view>
+    </view>
+    <view class="status-pill" wx:if="{{isListening || isLoading}}">
+      <view class="status-pill__dot"></view>
+      <text class="status-pill__text">{{statusText}}</text>
+    </view>
+  </view>
+
+  <scroll-view class="voice-content scrollarea" scroll-y scroll-into-view="{{scrollIntoView}}">
+    <view class="chat-list">
+      <view
+        class="chat-item chat-item--{{item.role}}"
+        wx:for="{{messages}}"
+        wx:key="index"
+        id="msg-{{index}}"
+      >
+        <text class="chat-item__label">{{item.role === 'user' ? '您' : '问小康'}}</text>
+        <text class="chat-item__text" user-select>{{item.content}}</text>
+      </view>
+    </view>
+    <waveform active="{{isListening}}"></waveform>
+  </scroll-view>
+
+  <view class="voice-bottom">
+    <view class="input-bar">
+      <image class="input-bar__keyboard" src="/assets/icons/keyboard.png" mode="aspectFit"></image>
+      <input
+        class="input-bar__input"
+        placeholder="请输入您的问题..."
+        placeholder-class="input-bar__placeholder"
+        value="{{inputValue}}"
+        bindinput="onInputChange"
+        confirm-type="send"
+        bindconfirm="onSendTap"
+        disabled="{{isLoading}}"
+      />
+      <view class="input-bar__send {{isLoading ? 'input-bar__send--disabled' : ''}}" bindtap="onSendTap">
+        <image class="input-bar__send-icon" src="/assets/icons/send.png" mode="aspectFit"></image>
+      </view>
+    </view>
+
+    <!-- 录音中：上滑取消提示浮层 -->
+    <view class="voice-cancel-hint" wx:if="{{isListening && isCancelZone}}">
+      <view class="voice-cancel-hint__icon">✕</view>
+      <text class="voice-cancel-hint__text">松开手指，取消发送</text>
+    </view>
+
+    <!-- 按钮上方的状态提示文字 -->
+    <view class="voice-btn-hint">
+      <text class="voice-btn-hint__text">{{statusText}}</text>
+    </view>
+
+    <view
+      class="voice-btn {{isListening ? 'voice-btn--active' : ''}} {{isCancelZone ? 'voice-btn--cancel' : ''}} {{isLoading ? 'voice-btn--disabled' : ''}}"
+      bindtouchstart="onVoiceTouchStart"
+      bindlongpress="onVoiceLongPress"
+      bindtouchmove="onVoiceTouchMove"
+      bindtouchend="onVoiceTouchEnd"
+      bindtouchcancel="onVoiceTouchCancel"
+      hold-time="350"
+    >
+      <view class="voice-btn__ring"></view>
+      <view class="voice-btn__inner">
+        <image class="voice-btn__icon" src="/assets/icons/mic.png" mode="aspectFit"></image>
+      </view>
+    </view>
+  </view>
+</view>

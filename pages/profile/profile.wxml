@@ -1,0 +1,65 @@
+<view class="page profile-page">
+  <page-header title="银铃慧康" background="#F0F0F5">
+    <image slot="left" class="header-avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+    <view slot="right" class="header-back" bindtap="onBackTap">
+      <image class="header-back__icon" src="/assets/icons/back.png" mode="aspectFit"></image>
+    </view>
+  </page-header>
+
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="container">
+      <view class="profile-card card" bindtap="onProfileTap">
+        <image class="profile-card__avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+        <view class="profile-card__info">
+          <text class="profile-card__name">{{userInfo.name}}</text>
+          <view class="health-badge pill-badge">
+            <image class="health-badge__icon" src="/assets/icons/heart.png" mode="aspectFit"></image>
+            <text class="health-badge__text">健康状态：{{userInfo.healthStatus}}</text>
+          </view>
+        </view>
+        <image class="profile-card__arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image>
+      </view>
+
+      <view class="quick-cards">
+        <view class="quick-card card" bindtap="onOrdersTap">
+          <view class="quick-card__header">
+            <image class="quick-card__icon" src="/assets/icons/bag.png" mode="aspectFit"></image>
+            <text class="quick-card__title">我的订单</text>
+          </view>
+          <text class="quick-card__number">{{orderCount}}</text>
+          <text class="quick-card__link">查看全部 ></text>
+        </view>
+        <view class="quick-card quick-card--health" bindtap="onHealthRecordTap">
+          <view class="quick-card__header">
+            <image class="quick-card__icon" src="/assets/icons/folder.png" mode="aspectFit"></image>
+            <text class="quick-card__title">健康档案</text>
+          </view>
+          <text class="quick-card__desc">最近更新：</text>
+          <text class="quick-card__desc">{{healthRecord}}</text>
+        </view>
+      </view>
+
+      <view class="menu-list card">
+        <view
+          class="menu-item"
+          wx:for="{{menuItems}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onMenuTap"
+        >
+          <view class="menu-item__left">
+            <view class="menu-item__icon-wrap">
+              <image class="menu-item__icon" src="{{item.icon}}" mode="aspectFit"></image>
+            </view>
+            <text class="menu-item__name">{{item.name}}</text>
+          </view>
+          <image class="menu-item__arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image>
+        </view>
+      </view>
+
+      <view class="logout-btn" bindtap="onLogoutTap">
+        <text class="logout-btn__text">退出登录</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

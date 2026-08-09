@@ -1,0 +1,77 @@
+<view class="page actions-page">
+  <view class="actions-header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="actions-header__inner">
+      <view class="header-back-btn" bindtap="onBackTap">
+        <image class="header-back-btn__icon" src="/assets/icons/back.png" mode="aspectFit"></image>
+      </view>
+      <view class="header-brand">
+        <image class="header-brand__avatar" src="{{avatar}}" mode="aspectFill"></image>
+        <text class="header-brand__text">银龄慧康</text>
+      </view>
+      <view class="header-settings" bindtap="onSettingsTap">
+        <image class="header-settings__icon" src="/assets/icons/settings.png" mode="aspectFit"></image>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="container">
+      <view class="ai-banner">
+        <image class="ai-banner__icon" src="/assets/icons/sparkle-teal.png" mode="aspectFit"></image>
+        <text class="ai-banner__text">{{aiTip}}</text>
+      </view>
+
+      <text class="section-title">今日推荐</text>
+
+      <view class="recommend-card">
+        <view class="recommend-card__cover-wrap">
+          <image class="recommend-card__cover" src="{{recommendation.cover}}" mode="aspectFill"></image>
+          <view class="intensity-tag">
+            <view class="intensity-tag__dot"></view>
+            <text class="intensity-tag__text">{{recommendation.intensity}}</text>
+          </view>
+        </view>
+
+        <view class="recommend-card__body">
+          <text class="recommend-card__title">{{recommendation.title}}</text>
+          <text class="recommend-card__desc">{{recommendation.description}}</text>
+
+          <view class="stats-row">
+            <view class="stat-box">
+              <view class="stat-box__icon-wrap stat-box__icon-wrap--teal">
+                <image class="stat-box__icon" src="/assets/icons/clock.png" mode="aspectFit"></image>
+              </view>
+              <text class="stat-box__label">预计时长</text>
+              <text class="stat-box__value">{{recommendation.duration}} 分钟</text>
+            </view>
+            <view class="stat-box">
+              <view class="stat-box__icon-wrap stat-box__icon-wrap--orange">
+                <image class="stat-box__icon" src="/assets/icons/flame-orange.png" mode="aspectFit"></image>
+              </view>
+              <text class="stat-box__label">消耗预估</text>
+              <text class="stat-box__value">{{recommendation.calories}} 千卡</text>
+            </view>
+          </view>
+
+          <view class="start-btn" bindtap="onStartTap">
+            <view class="start-btn__play-wrap">
+              <image class="start-btn__play-icon" src="/assets/icons/play-white.png" mode="aspectFit"></image>
+            </view>
+            <text class="start-btn__text">开始训练</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="weekly-card" bindtap="onWeeklyTap">
+        <view class="weekly-card__icon-wrap">
+          <image class="weekly-card__icon" src="/assets/icons/chart-teal.png" mode="aspectFit"></image>
+        </view>
+        <view class="weekly-card__info">
+          <text class="weekly-card__title">查看运动周报</text>
+          <text class="weekly-card__sub">本周已坚持锻炼 {{weeklyDays}} 天</text>
+        </view>
+        <image class="weekly-card__arrow" src="/assets/icons/arrow-right.png" mode="aspectFit"></image>
+      </view>
+    </view>
+  </scroll-view>
+</view>

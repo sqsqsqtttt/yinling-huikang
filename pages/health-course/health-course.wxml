@@ -1,0 +1,48 @@
+<view class="page course-page">
+  <view class="course-header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="course-header__inner">
+      <view class="header-back-btn" bindtap="onBackTap">
+        <image class="header-back-btn__icon" src="/assets/icons/back.png" mode="aspectFit"></image>
+      </view>
+      <view class="header-brand">
+        <image class="header-brand__avatar" src="{{avatar}}" mode="aspectFill"></image>
+        <text class="header-brand__text">银龄慧康</text>
+      </view>
+      <view class="header-settings" bindtap="onSettingsTap">
+        <image class="header-settings__icon" src="/assets/icons/settings.png" mode="aspectFit"></image>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="scrollarea" scroll-y>
+    <view class="container">
+      <text class="page-title">康养课程</text>
+      <text class="page-desc">温和锻炼，强健体魄，悦动身心。</text>
+
+      <view
+        class="course-card"
+        wx:for="{{courses}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        data-title="{{item.title}}"
+        bindtap="onCourseTap"
+      >
+        <view class="course-card__cover-wrap">
+          <image class="course-card__cover" src="{{item.coverUrl}}" mode="aspectFill"></image>
+          <view class="course-card__overlay"></view>
+          <view class="course-card__play">
+            <image class="course-card__play-icon" src="/assets/icons/play-teal.png" mode="aspectFit"></image>
+          </view>
+          <view class="course-card__badge">
+            <image class="course-card__badge-icon" src="/assets/icons/clock.png" mode="aspectFit"></image>
+            <text class="course-card__badge-text">{{item.duration}}分钟</text>
+          </view>
+        </view>
+        <view class="course-card__body">
+          <text class="course-card__title">{{item.title}}</text>
+          <text class="course-card__desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

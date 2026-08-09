@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "waveform": "/components/waveform/waveform"
+  },
+  "navigationStyle": "custom"
+}

@@ -1,0 +1,134 @@
+.home-page {
+  background: var(--color-page-bg);
+}
+
+.header-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #E8EAF6;
+}
+
+.header-settings {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-settings__icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.weather-badge {
+  background: var(--color-lavender);
+  color: var(--color-primary-dark);
+  margin-bottom: 32rpx;
+}
+
+.weather-badge__icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 8rpx;
+}
+
+.weather-badge__text {
+  font-size: 24rpx;
+}
+
+.greeting-block {
+  margin-bottom: 48rpx;
+}
+
+.greeting-block__main,
+.greeting-block__name {
+  display: block;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.greeting-block__sub {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.feature-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+}
+
+.feature-card {
+  width: 48%;
+  margin-bottom: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 24rpx;
+  box-sizing: border-box;
+}
+
+.feature-card__icon {
+  width: 96rpx;
+  height: 96rpx;
+  margin-bottom: 20rpx;
+}
+
+.feature-card__name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.guidance-section {
+  position: relative;
+  margin-bottom: 32rpx;
+}
+
+.guidance-card {
+  background: var(--color-guidance-bg);
+  border-radius: var(--radius-card);
+  padding: 36rpx 140rpx 36rpx 36rpx;
+  box-sizing: border-box;
+}
+
+.guidance-card__title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 12rpx;
+}
+
+.guidance-card__desc {
+  display: block;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.voice-fab {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 91, 79, 0.35);
+}
+
+.voice-fab__icon {
+  width: 52rpx;
+  height: 52rpx;
+}
